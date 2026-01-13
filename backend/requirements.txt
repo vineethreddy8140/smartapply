@@ -1,7 +1,11 @@
 fastapi
 uvicorn[standard]
+pydantic>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0
 python-multipart
 python-dotenv
 openai
 pydantic
 pymupdf
+
