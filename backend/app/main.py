@@ -7,6 +7,10 @@ from .settings import settings
 from .parse import extract_resume_text
 from .ai import resume_to_json, jd_to_json, canonicalize_items
 from .scoring import compute_score, response_likelihood_estimate
+allow_origins=[
+  "http://localhost:3000",
+  "https://smartapply-ten.vercel.app",
+]
 
 
 app = FastAPI(title="SmartApply API", version="0.1.0")
