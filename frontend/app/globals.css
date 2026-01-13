@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ===== Theme tokens ===== */
+:root {
+  --foreground: #0f172a; /* slate-900 */
+
+  /* techy, eye-friendly */
+  --bg: #88b2f3;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ===== App Background ===== */
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #e6f0ff 0%, transparent 40%),
+    radial-gradient(1000px 500px at 90% 10%, #eef2ff 0%, transparent 45%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 220ms ease-out both; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 240ms ease-out both; }
+
+/* ===== Decision Badge Pulse ===== */
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.badge-pulse { animation: badgePulse 1.4s ease-in-out infinite; }
+
+/* ===== Skeleton ===== */
+@keyframes skeletonLoading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(
+    100deg,
+    rgba(0,0,0,0.06) 30%,
+    rgba(0,0,0,0.10) 37%,
+    rgba(0,0,0,0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeletonLoading 1.2s ease infinite;
+}
+
+/* ===== Modal ===== */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: popIn 220ms ease-out both;
+}
+
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
