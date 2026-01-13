@@ -1,0 +1,18 @@
+# env / secrets
+.env
+.env.*
+*.pem
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+.next/
+out/
+
+# mac
+.DS_Store
